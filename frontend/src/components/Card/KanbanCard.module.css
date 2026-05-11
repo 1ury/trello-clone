@@ -1,0 +1,91 @@
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  cursor: grab;
+  transition: border-color 0.1s, box-shadow 0.1s, transform 0.1s;
+  user-select: none;
+}
+
+.card:hover {
+  border-color: rgba(255,255,255,0.15);
+  box-shadow: var(--shadow-sm);
+}
+
+.card:active { cursor: grabbing; }
+
+.dragging {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.label {
+  height: 6px;
+  width: 32px;
+  border-radius: 3px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.metaItem {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+}
+
+.dueDate {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.overdue {
+  color: #eb5a46;
+  background: rgba(235,90,70,0.1);
+}
+
+.deleteBtn {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: all 0.1s;
+}
+
+.card:hover .deleteBtn { opacity: 1; }
+.deleteBtn:hover {
+  background: rgba(235,90,70,0.2);
+  color: #eb5a46;
+}
